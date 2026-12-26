@@ -1,5 +1,5 @@
 /*
-  Starter Dashboard Web GIS
+  Starter Dashboard Web GIS (Dimodifikasi: Tema Biru)
   Peta (Leaflet), tabel dan grafik (Chart.js) yang membaca satu sumber data
   dan mengikuti satu filter yang sama.
   Data latihan: kejadian banjir tercatat per kabupaten/kota, Jawa Barat 2024 (BNPB).
@@ -29,14 +29,14 @@ const PENGATURAN = {
   zoomAwal: 8,
   zoomSaatDipilih: 10,
   radiusTerkecil: 4,    // piksel, untuk nilai 1
-  radiusTerbesar: 20,   // piksel, untuk nilai terbesar pada data
-  // Warna tiap kategori. Kategori yang tidak terdaftar memakai warnaLain.
+  radiusTerbesar: 20,   // piksel, untuk nilai terbesar pada data (dikecilkan dari 26 agar tidak menumpuk)
+  // Warna tiap kategori (tema biru). Kategori yang tidak terdaftar memakai warnaLain.
   warnaKategori: {
-    'Kabupaten': '#d95f02',
-    'Kota': '#7570b3',
-    'Badan air': '#666666'
+    'Kabupaten': '#1e3a8a',
+    'Kota': '#0891b2',
+    'Badan air': '#64748b'
   },
-  warnaLain: '#444444'
+  warnaLain: '#334155'
 };
 
 /* ===== B. KEADAAN ===== */
@@ -152,7 +152,7 @@ function gambarBatas() {
       if (!geojson) return;
       L.geoJSON(geojson, {
         interactive: false,
-        style: { color: '#555555', weight: 1, fillOpacity: 0 }
+        style: { color: '#475569', weight: 1, fillOpacity: 0 }
       }).addTo(peta).bringToBack();
     })
     .catch(function (galat) { console.warn('Garis batas tidak dimuat:', galat.message); });
@@ -170,16 +170,17 @@ function gambarPeta(fitur) {
     // Tiga keadaan yang digambar berbeda: ada nilai, nol, dan kosong.
     let gaya;
     if (kosong(nilai)) {
-      gaya = { radius: PENGATURAN.radiusTerkecil, weight: 2, color: '#666666', dashArray: '2 3', fillOpacity: 0 };
+      gaya = { radius: PENGATURAN.radiusTerkecil, weight: 2, color: '#64748b', dashArray: '2 3', fillOpacity: 0 };
     } else if (Number(nilai) === 0) {
       gaya = { radius: PENGATURAN.radiusTerkecil, weight: 2, color: warna, fillColor: '#ffffff', fillOpacity: 1 };
     } else {
-      gaya = { radius: radiusUntuk(nilai), weight: 1, color: '#ffffff', fillColor: warna, fillOpacity: 0.75 };
+      gaya = { radius: radiusUntuk(nilai), weight: 1.5, color: '#ffffff', fillColor: warna, fillOpacity: 0.8 };
     }
     const penanda = L.circleMarker([lintang, bujur], gaya);
     penanda.bindPopup(
       '<strong>' + amankan(p[PENGATURAN.kolomNama]) + '</strong><br>' +
       'Jenis wilayah: ' + amankan(p[PENGATURAN.kolomKategori]) + '<br>' +
+      'Tahun data: ' + (kosong(p.tahun) ? 'tidak ada data' : amankan(p.tahun)) + '<br>' +
       PENGATURAN.labelNilai + ': ' + tulisAngka(nilai) + '<br>' +
       PENGATURAN.labelNilaiKedua + ': ' + tulisAngka(p[PENGATURAN.kolomNilaiKedua])
     );

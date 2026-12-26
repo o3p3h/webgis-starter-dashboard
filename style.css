@@ -1,7 +1,7 @@
 /* Warna dan ukuran dasar. Ubah di sini agar seluruh halaman ikut berubah. */
 :root {
-  --warna-utama: #11abed;
-  --warna-latar: #ed1111;
+  --warna-utama: #1191ed;
+  --warna-latar: #cf1d1d;
   --warna-teks: #1c2b27;
   --warna-garis: #d5ddd9;
 }
